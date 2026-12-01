@@ -10,6 +10,9 @@ inThisBuild(
     resolvers ++= Seq(Resolver.mavenLocal, "Sonatype OSS" at "https://oss.sonatype.org/content/repositories/public"),
     packageDoc / publishArtifact := true,
     packageSrc / publishArtifact := true,
+    // the test classes themselves are not published, so don't publish their sources/javadoc either
+    Test / packageDoc / publishArtifact := false,
+    Test / packageSrc / publishArtifact := false,
     scmInfo := Some(
       ScmInfo(
         url("https://github.com/ShiftLeftSecurity/codepropertygraph"),
