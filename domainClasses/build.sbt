@@ -19,3 +19,15 @@ Compile / scalacOptions --= Seq("-Wconf:cat=deprecation:w,any:e", "-Wunused", "-
 // this is just a temporarily commented out to fix the release build...
 // minified command that fails if the below line isn't commented: `sbt clean doc`
 // cleanFiles += baseDirectory.value / "src/main/generated"
+
+/* This module only contains generated code, which is published as -sources.jar. Maven Central requires a javadoc jar
+ * but does not inspect its contents, so we publish a placeholder instead of the generated scaladoc. */
+Compile / packageDoc / mappings := {
+  val placeholder = (Compile / target).value / "javadoc-placeholder" / "README.txt"
+  IO.write(
+    placeholder,
+    "API documentation is not published for this module, because it only contains generated code.\n" +
+      "Please refer to the -sources.jar, or generate it from the schema: https://github.com/ShiftLeftSecurity/codepropertygraph\n"
+  )
+  Seq(placeholder -> "README.txt")
+}
