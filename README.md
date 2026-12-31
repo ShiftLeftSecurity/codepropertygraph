@@ -1,5 +1,5 @@
 [![CI pipeline](https://github.com/ShiftLeftSecurity/codepropertygraph/actions/workflows/release.yml/badge.svg)](https://github.com/ShiftLeftSecurity/codepropertygraph/actions/workflows/release.yml)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.shiftleft/codepropertygraph_3/badge.svg)](https://maven-badges.herokuapp.com/maven-central/io.shiftleft/codepropertygraph_3)
+[![Maven Central](https://img.shields.io/maven-central/v/io.shiftleft/codepropertygraph_3)](https://central.sonatype.com/artifact/io.shiftleft/codepropertygraph_3)
 
 # Code Property Graph - Specification and Tooling
 
